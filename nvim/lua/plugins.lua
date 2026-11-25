@@ -345,16 +345,11 @@ return {
   {
     "Julian/lean.nvim",
     event = { "BufReadPre *.lean", "BufNewFile *.lean" },
-
-    dependencies = {
-      "neovim/nvim-lspconfig",
-      "nvim-lua/plenary.nvim",
-    },
-
-    opts = {
-      lsp = {},
-      mappings = true,
-    },
+    -- lean.nvim has no setup(); it reads vim.g.lean_config when it loads.
+    init = function()
+      ---@type lean.Config
+      vim.g.lean_config = { mappings = true }
+    end,
   },
 
   -- UI niceties
