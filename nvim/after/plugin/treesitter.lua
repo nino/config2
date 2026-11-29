@@ -11,7 +11,11 @@ vim.api.nvim_create_autocmd("FileType", {
     if lang and pcall(vim.treesitter.language.inspect, lang) then
       vim.treesitter.start(args.buf, lang)
       vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-      vim.bo.indentexpr = "v:lua.require('nvim-treesitter.indent').get_indent(v:lnum)"
+      -- Only languages with an indents query (not e.g. commonlisp) can use
+      -- treesitter indentation; the rest keep their ftplugin's indentexpr.
+      if vim.treesitter.query.get(lang, "indents") then
+        vim.bo.indentexpr = "v:lua.require('nvim-treesitter.indent').get_indent(v:lnum)"
+      end
     end
   end,
 })
