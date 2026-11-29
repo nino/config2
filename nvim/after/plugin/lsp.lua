@@ -264,6 +264,36 @@ vim.lsp.config("ocamllsp", {
   cmd = { "opam", "exec", "--", "ocamllsp" },
 })
 
+-- Lean formatter. Lean's own server (started by lean.nvim) cannot format, so
+-- lean-fmt runs as a second server next to it and only provides formatting
+-- (`_` / vim.lsp.buf.format). It is a per-project Lake dependency, pinned to
+-- the project's Lean version, so it only attaches in projects that have built
+-- it (`lake build lean-fmt`); elsewhere nothing starts.
+-- https://github.com/jcreinhold/lean-fmt
+local function lean_fmt_binary(root_dir)
+  for _, path in ipairs({
+    "/.lake/packages/lean-fmt/.lake/build/bin/lean-fmt", -- as a dependency
+    "/.lake/build/bin/lean-fmt", -- inside lean-fmt's own repo
+  }) do
+    if vim.uv.fs_stat(root_dir .. path) then
+      return root_dir .. path
+    end
+  end
+end
+
+vim.lsp.config("lean_fmt", {
+  cmd = function(dispatchers, config)
+    return vim.lsp.rpc.start({ lean_fmt_binary(config.root_dir), "lsp" }, dispatchers, { cwd = config.root_dir })
+  end,
+  filetypes = { "lean" },
+  root_dir = function(bufnr, on_dir)
+    local root = vim.fs.root(bufnr, { "lakefile.toml", "lakefile.lean" })
+    if root and lean_fmt_binary(root) then
+      on_dir(root)
+    end
+  end,
+})
+
 -- The Gleam compiler ships its own language server (`gleam lsp`) and
 -- lspconfig's bundled config already points at it, so no override is needed
 -- here. The binary comes from a mise shim, which picks the version from the
@@ -327,6 +357,7 @@ vim.lsp.enable({
   -- rescript-language-server comes from a global `npm i -g
   -- @rescript/language-server`, like the other npm-packaged servers here.
   "rescriptls",
+  "lean_fmt",
 })
 
 -- ts_ls, tsc and denols all conflict, so enable exactly one based on the project
