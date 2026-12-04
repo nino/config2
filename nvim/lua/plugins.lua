@@ -1,21 +1,22 @@
 -- This file can be loaded by calling `lua require('plugins')` from your init.vim
 
 return {
-  { "nvim-treesitter/nvim-treesitter", branch = "main", build = ":TSUpdate" },
+  { "nvim-treesitter/nvim-treesitter",      branch = "main", build = ":TSUpdate" },
   "mbbill/undotree",
   "tpope/vim-fugitive",
   "tpope/vim-rhubarb",
   -- Pure text-editing plugins: kept on under vscode-neovim (cond = true) since
   -- they enhance editing without duplicating any VS Code feature.
-  { "tpope/vim-surround", cond = true },
-  { "tpope/vim-characterize", cond = true },
-  { "tpope/vim-repeat", cond = true },
+  { "tpope/vim-surround",                   cond = true },
+  { "tpope/vim-characterize",               cond = true },
+  { "tpope/vim-repeat",                     cond = true },
   { "https://github.com/godlygeek/tabular", cond = true },
   "https://github.com/duane9/nvim-rg",
-  { "https://github.com/wsdjeg/vim-fetch", cond = true }, -- Allow opening `path:linenr`
+  { "https://github.com/wsdjeg/vim-fetch",       cond = true }, -- Allow opening `path:linenr`
   "https://github.com/mfussenegger/nvim-lint",
   "https://github.com/NoahTheDuke/vim-just",
   "https://github.com/vlime/vlime",
+  "https://github.com/guns/vim-sexp",
 
   -- <C-h/j/k/l> moves between nvim splits and tmux panes alike.
   {
@@ -195,8 +196,8 @@ return {
       local light_theme = {
         normal = {
           a = { fg = light_text, bg = "#005f87", gui = "bold" }, -- blue mode badge
-          b = { fg = dark_text, bg = "#d0d0d0" }, -- branch/diagnostics
-          c = { fg = dark_text, bg = "#e4e4e4" }, -- filename / fill
+          b = { fg = dark_text, bg = "#d0d0d0" },                -- branch/diagnostics
+          c = { fg = dark_text, bg = "#e4e4e4" },                -- filename / fill
         },
         insert = { a = { fg = light_text, bg = "#5f8700", gui = "bold" } },
         visual = { a = { fg = light_text, bg = "#8700af", gui = "bold" } },
@@ -214,8 +215,8 @@ return {
       local dark_theme = {
         normal = {
           a = { fg = dark_text, bg = "#5fafd7", gui = "bold" }, -- blue mode badge
-          b = { fg = "#d0d0d0", bg = "#3a3a3a" }, -- branch/diagnostics
-          c = { fg = "#c6c6c6", bg = "#2c2c2c" }, -- filename / fill
+          b = { fg = "#d0d0d0", bg = "#3a3a3a" },               -- branch/diagnostics
+          c = { fg = "#c6c6c6", bg = "#2c2c2c" },               -- filename / fill
         },
         insert = { a = { fg = dark_text, bg = "#87af5f", gui = "bold" } },
         visual = { a = { fg = dark_text, bg = "#af87d7", gui = "bold" } },
@@ -296,10 +297,10 @@ return {
     cmd = "Trouble",
     opts = {},
     keys = {
-      { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
+      { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>",              desc = "Diagnostics (Trouble)" },
       { "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
-      { "<leader>xq", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix List (Trouble)" },
-      { "<leader>xl", "<cmd>Trouble loclist toggle<cr>", desc = "Location List (Trouble)" },
+      { "<leader>xq", "<cmd>Trouble qflist toggle<cr>",                   desc = "Quickfix List (Trouble)" },
+      { "<leader>xl", "<cmd>Trouble loclist toggle<cr>",                  desc = "Location List (Trouble)" },
     },
   },
 
@@ -345,16 +346,11 @@ return {
   {
     "Julian/lean.nvim",
     event = { "BufReadPre *.lean", "BufNewFile *.lean" },
-
-    dependencies = {
-      "neovim/nvim-lspconfig",
-      "nvim-lua/plenary.nvim",
-    },
-
-    opts = {
-      lsp = {},
-      mappings = true,
-    },
+    -- lean.nvim has no setup(); it reads vim.g.lean_config when it loads.
+    init = function()
+      ---@type lean.Config
+      vim.g.lean_config = { mappings = true }
+    end,
   },
 
   -- UI niceties
@@ -401,18 +397,18 @@ return {
     "https://github.com/nvim-treesitter/nvim-treesitter-context",
     init = function()
       require("treesitter-context").setup({
-        enable = true, -- Enable this plugin (Can be enabled/disabled later via commands)
-        multiwindow = false, -- Enable multiwindow support.
-        max_lines = 0, -- How many lines the window should span. Values <= 0 mean no limit.
-        min_window_height = 0, -- Minimum editor window height to enable context. Values <= 0 mean no limit.
+        enable = true,           -- Enable this plugin (Can be enabled/disabled later via commands)
+        multiwindow = false,     -- Enable multiwindow support.
+        max_lines = 0,           -- How many lines the window should span. Values <= 0 mean no limit.
+        min_window_height = 0,   -- Minimum editor window height to enable context. Values <= 0 mean no limit.
         line_numbers = true,
         multiline_threshold = 1, -- Maximum number of lines to show for a single context
-        trim_scope = "outer", -- Which context lines to discard if `max_lines` is exceeded. Choices: 'inner', 'outer'
-        mode = "cursor", -- Line used to calculate context. Choices: 'cursor', 'topline'
+        trim_scope = "outer",    -- Which context lines to discard if `max_lines` is exceeded. Choices: 'inner', 'outer'
+        mode = "cursor",         -- Line used to calculate context. Choices: 'cursor', 'topline'
         -- Separator between context and content. Should be a single character string, like '-'.
         -- When separator is set, the context will only show up when there are at least 2 lines above cursorline.
         separator = nil,
-        zindex = 20, -- The Z-index of the context window
+        zindex = 20,     -- The Z-index of the context window
         on_attach = nil, -- (fun(buf: integer): boolean) return false to disable attaching
       })
     end,

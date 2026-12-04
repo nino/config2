@@ -33,6 +33,7 @@
   "vim-just": { "branch": "main", "commit": "81bf1e4d6b5286c3c7b640363b7053e15a62af5f" },
   "vim-repeat": { "branch": "master", "commit": "65846025c15494983dafe5e3b46c8f88ab2e9635" },
   "vim-rhubarb": { "branch": "master", "commit": "5496d7c94581c4c9ad7430357449bb57fc59f501" },
+  "vim-sexp": { "branch": "master", "commit": "b2ff4532c5913f539fe96fd8425e0e150ab21997" },
   "vim-surround": { "branch": "master", "commit": "3d188ed2113431cf8dac77be61b842acb64433d9" },
   "vlime": { "branch": "master", "commit": "e276e9a6f37d2699a3caa63be19314f5a19a1481" }
 }
