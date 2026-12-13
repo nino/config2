@@ -10,19 +10,19 @@
     "context": "Workspace",
     "bindings": {
       // "shift shift": "file_finder::Toggle"
-    }
+    },
   },
   {
     "context": "Editor",
     "bindings": {
       // "j k": ["workspace::SendKeystrokes", "escape"]
-    }
+    },
   },
   {
     "context": "vim_mode == normal && !menu",
     "bindings": {
-      "shift-x": ["workspace::SendKeystrokes", "d d"]
-    }
+      "shift-x": ["workspace::SendKeystrokes", "d d"],
+    },
   },
   {
     "context": "(vim_mode == normal || vim_mode == visual) && !menu",
@@ -30,13 +30,19 @@
       "j": ["vim::Down", { "display_lines": true }],
       "k": ["vim::Up", { "display_lines": true }],
       "g j": "vim::Down",
-      "g k": "vim::Up"
-    }
+      "g k": "vim::Up",
+    },
   },
   {
     "context": "vim_mode == visual",
     "bindings": {
-      "shift-s": ["vim::PushAddSurrounds", {}]
-    }
-  }
+      "shift-s": ["vim::PushAddSurrounds", {}],
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-t": "project_symbols::Toggle",
+    },
+  },
 ]
