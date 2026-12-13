@@ -4,8 +4,7 @@
 function check_appearance()
   local theme = vim.fn.system("defaults read -g AppleInterfaceStyle"):gsub("\n", "")
   vim.o.background = theme == "Dark" and "dark" or "light"
-  vim.cmd [[color lunaperche]]
-  -- vim.cmd.colorscheme("nino")
+  vim.cmd.colorscheme("nino")
   --
   -- pcall(function()
   --   require("smear_cursor").setup({ cursor_color = require("nino.palette").cursor })
